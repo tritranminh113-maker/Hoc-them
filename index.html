@@ -672,19 +672,27 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
         if (label) label.textContent = text || (online ? 'Đã đồng bộ Cloud' : 'Lưu cục bộ');
       }
 
+      function supabaseHeaders(key, includeJson = false) {
+        const headers = { 'apikey': key };
+        if (key && key.startsWith('eyJ')) {
+          headers['Authorization'] = `Bearer ${key}`;
+        }
+        if (includeJson) {
+          headers['Content-Type'] = 'application/json';
+        }
+        return headers;
+      }
+
       async function pushToCloudSilent() {
         const cfg = getCloudCfg();
         const baseUrl = normalizeSupabaseUrl(cfg.url);
         if (!baseUrl || !cfg.key) return;
         try {
+          const headers = supabaseHeaders(cfg.key, true);
+          headers['Prefer'] = 'resolution=merge-duplicates';
           const res = await fetch(`${baseUrl}/rest/v1/edutrack_state`, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'apikey': cfg.key,
-              'Authorization': `Bearer ${cfg.key}`,
-              'Prefer': 'resolution=merge-duplicates'
-            },
+            headers,
             body: JSON.stringify({ id: 'main', data: state, updated_at: new Date().toISOString() })
           });
           if (res.ok) setCloudStatus(true, 'Đã đồng bộ Cloud');
@@ -702,7 +710,7 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
         }
         try {
           const res = await fetch(`${baseUrl}/rest/v1/edutrack_state?id=eq.main&select=data`, {
-            headers: { 'apikey': cfg.key, 'Authorization': `Bearer ${cfg.key}` }
+            headers: supabaseHeaders(cfg.key, false)
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const rows = await res.json();
@@ -838,23 +846,25 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
 
       // ==================== KPI ====================
       function updateKPIs() {
-        document.getElementById('kpi-total-students').textContent = state.students.length;
+        document.getElementById('kpi-total-students').textContent = (state.students || []).length;
 
-        const todayMap = state.attendance[TODAY] || {};
+        const attendance = state.attendance || {};
+        const payments = state.payments || {};
+        const todayMap = attendance[TODAY] || {};
         let marked = 0;
-        state.students.forEach(s => { if (todayMap[s.id]) marked++; });
-        document.getElementById('kpi-attended-today').textContent = `${marked}/${state.students.length}`;
+        (state.students || []).forEach(s => { if (todayMap[s.id]) marked++; });
+        document.getElementById('kpi-attended-today').textContent = `${marked}/${(state.students || []).length}`;
 
         const month = document.getElementById('fee-month')?.value || THIS_MONTH;
         let unpaid = 0;
-        state.classes.forEach(cls => {
+        (state.classes || []).forEach(cls => {
           const fee = Number(cls.feePerMonth) || 0;
           if (cls.billingType === 'per_class') {
-            const paid = state.payments[`${month}_CLASS_${cls.id}`];
+            const paid = payments[`${month}_CLASS_${cls.id}`];
             if (!paid) unpaid += fee;
           } else {
-            state.students.filter(s => s.classId === cls.id).forEach(s => {
-              if (!state.payments[`${month}_STU_${s.id}`]) unpaid += fee;
+            (state.students || []).filter(s => s.classId === cls.id).forEach(s => {
+              if (!payments[`${month}_STU_${s.id}`]) unpaid += fee;
             });
           }
         });
