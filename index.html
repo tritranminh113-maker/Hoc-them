@@ -660,6 +660,11 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
         }
       }
 
+      // Tự động chuẩn hóa URL Supabase (bỏ dấu / và đuôi /rest/v1/ nếu người dùng dán dư)
+      function normalizeSupabaseUrl(raw) {
+        return String(raw || '').trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+      }
+
       function setCloudStatus(online, text) {
         const dot = document.getElementById('cloud-dot');
         const label = document.getElementById('cloud-label');
@@ -669,9 +674,10 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
 
       async function pushToCloudSilent() {
         const cfg = getCloudCfg();
-        if (!cfg.url || !cfg.key) return;
+        const baseUrl = normalizeSupabaseUrl(cfg.url);
+        if (!baseUrl || !cfg.key) return;
         try {
-          const res = await fetch(`${cfg.url.replace(/\/$/, '')}/rest/v1/edutrack_state`, {
+          const res = await fetch(`${baseUrl}/rest/v1/edutrack_state`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -689,12 +695,13 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
 
       async function pullFromCloud() {
         const cfg = getCloudCfg();
-        if (!cfg.url || !cfg.key) {
+        const baseUrl = normalizeSupabaseUrl(cfg.url);
+        if (!baseUrl || !cfg.key) {
           showToast('Chưa nhập URL & Key Supabase');
           return;
         }
         try {
-          const res = await fetch(`${cfg.url.replace(/\/$/, '')}/rest/v1/edutrack_state?id=eq.main&select=data`, {
+          const res = await fetch(`${baseUrl}/rest/v1/edutrack_state?id=eq.main&select=data`, {
             headers: { 'apikey': cfg.key, 'Authorization': `Bearer ${cfg.key}` }
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1476,8 +1483,9 @@ Chỉ trả về mảng JSON theo đúng định dạng: [{"q": "Nội dung câu
           cloudModal.classList.remove('flex');
         });
         document.getElementById('btn-save-cloud').addEventListener('click', () => {
-          const url = document.getElementById('sb-url').value.trim();
+          const url = normalizeSupabaseUrl(document.getElementById('sb-url').value);
           const key = document.getElementById('sb-key').value.trim();
+          document.getElementById('sb-url').value = url;
           localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url, key }));
           pullFromCloud();
         });
