@@ -707,7 +707,15 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const rows = await res.json();
           if (rows.length && rows[0].data) {
-            state = rows[0].data;
+            const remote = rows[0].data;
+            state = {
+              classes: Array.isArray(remote.classes) ? remote.classes : [],
+              students: Array.isArray(remote.students) ? remote.students : [],
+              attendance: remote.attendance && typeof remote.attendance === 'object' ? remote.attendance : {},
+              notes: remote.notes && typeof remote.notes === 'object' ? remote.notes : {},
+              payments: remote.payments && typeof remote.payments === 'object' ? remote.payments : {},
+              progressNotes: remote.progressNotes && typeof remote.progressNotes === 'object' ? remote.progressNotes : {}
+            };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             setCloudStatus(true, 'Đã đồng bộ Cloud');
             refreshAll();
