@@ -396,9 +396,29 @@
                 <option value="math">Toán</option>
                 <option value="english">Tiếng Anh</option>
               </select>
-              <input type="number" id="new-class-fee" inputmode="numeric" placeholder="Học phí/buổi" class="w-full min-h-[44px] bg-slate-900 border border-white/[0.1] rounded-xl px-3 text-slate-100 tabular-nums placeholder-slate-500 focus:outline-none focus:border-teal-500" />
+              <div class="relative">
+                <input type="text" id="new-class-fee" inputmode="numeric" placeholder="Học phí/tháng" class="money-input w-full min-h-[44px] bg-slate-900 border border-white/[0.1] rounded-xl pl-3 pr-12 text-slate-100 tabular-nums placeholder-slate-500 focus:outline-none focus:border-teal-500" />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">VND</span>
+              </div>
             </div>
-            <input type="text" id="new-class-schedule" placeholder="Lịch học (VD: Thứ 2 - 4, 18:00)" class="w-full min-h-[44px] bg-slate-900 border border-white/[0.1] rounded-xl px-3.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-teal-500" />
+            <div class="space-y-2">
+              <label class="block text-xs font-medium text-slate-400">Lịch học (chọn thứ &amp; giờ)</label>
+              <div id="new-class-days" class="grid grid-cols-7 gap-1">
+                <button type="button" data-day="2" class="day-chip min-h-[36px] rounded-lg text-xs font-semibold border border-white/[0.1] bg-slate-900 text-slate-400 transition-colors">T2</button>
+                <button type="button" data-day="3" class="day-chip min-h-[36px] rounded-lg text-xs font-semibold border border-white/[0.1] bg-slate-900 text-slate-400 transition-colors">T3</button>
+                <button type="button" data-day="4" class="day-chip min-h-[36px] rounded-lg text-xs font-semibold border border-white/[0.1] bg-slate-900 text-slate-400 transition-colors">T4</button>
+                <button type="button" data-day="5" class="day-chip min-h-[36px] rounded-lg text-xs font-semibold border border-white/[0.1] bg-slate-900 text-slate-400 transition-colors">T5</button>
+                <button type="button" data-day="6" class="day-chip min-h-[36px] rounded-lg text-xs font-semibold border border-white/[0.1] bg-slate-900 text-slate-400 transition-colors">T6</button>
+                <button type="button" data-day="7" class="day-chip min-h-[36px] rounded-lg text-xs font-semibold border border-white/[0.1] bg-slate-900 text-slate-400 transition-colors">T7</button>
+                <button type="button" data-day="CN" class="day-chip min-h-[36px] rounded-lg text-xs font-semibold border border-white/[0.1] bg-slate-900 text-slate-400 transition-colors">CN</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-400 shrink-0">Từ:</span>
+                <input type="time" id="new-class-time-start" value="17:30" class="flex-1 min-h-[40px] bg-slate-900 border border-white/[0.1] rounded-xl px-2.5 text-slate-100 tabular-nums focus:outline-none focus:border-teal-500" />
+                <span class="text-xs text-slate-400 shrink-0">đến</span>
+                <input type="time" id="new-class-time-end" value="19:00" class="flex-1 min-h-[40px] bg-slate-900 border border-white/[0.1] rounded-xl px-2.5 text-slate-100 tabular-nums focus:outline-none focus:border-teal-500" />
+              </div>
+            </div>
           </div>
           <button id="btn-add-class" class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold transition-colors">
             <i data-lucide="plus" class="w-4 h-4"></i>
@@ -495,13 +515,30 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-400 mb-1">Học phí/buổi</label>
-            <input type="number" id="edit-class-fee" inputmode="numeric" class="w-full min-h-[44px] bg-slate-900 border border-white/[0.1] rounded-xl px-3 text-slate-100 tabular-nums focus:outline-none focus:border-teal-500" />
+            <label class="block text-xs font-medium text-slate-400 mb-1">Học phí/tháng</label>
+            <div class="relative">
+              <input type="text" id="edit-class-fee" inputmode="numeric" class="money-input w-full min-h-[44px] bg-slate-900 border border-white/[0.1] rounded-xl pl-3 pr-12 text-slate-100 tabular-nums focus:outline-none focus:border-teal-500" />
+              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 pointer-events-none">VND</span>
+            </div>
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">Lịch học</label>
-          <input type="text" id="edit-class-schedule" class="w-full min-h-[44px] bg-slate-900 border border-white/[0.1] rounded-xl px-3.5 text-slate-100 focus:outline-none focus:border-teal-500" />
+        <div class="space-y-2">
+          <label class="block text-xs font-medium text-slate-400">Lịch học (chọn thứ &amp; giờ)</label>
+          <div id="edit-class-days" class="grid grid-cols-7 gap-1">
+            <button type="button" data-day="2" class="day-chip min-h-[38px] rounded-lg text-xs font-semibold border border-white/[0.1] bg-slate-900 text-slate-400 transition-colors">T2</button>
+            <button type="button" data-day="3" class="day-chip min-h-[38px] rounded-lg text-xs font-semibold border border-white/[0.1] bg-slate-900 text-slate-400 transition-colors">T3</button>
+            <button type="button" data-day="4" class="day-chip min-h-[38px] rounded-lg text-xs font-semibold border border-white/[0.1] bg-slate-900 text-slate-400 transition-colors">T4</button>
+            <button type="button" data-day="5" class="day-chip min-h-[38px] rounded-lg text-xs font-semibold border border-white/[0.1] bg-slate-900 text-slate-400 transition-colors">T5</button>
+            <button type="button" data-day="6" class="day-chip min-h-[38px] rounded-lg text-xs font-semibold border border-white/[0.1] bg-slate-900 text-slate-400 transition-colors">T6</button>
+            <button type="button" data-day="7" class="day-chip min-h-[38px] rounded-lg text-xs font-semibold border border-white/[0.1] bg-slate-900 text-slate-400 transition-colors">T7</button>
+            <button type="button" data-day="CN" class="day-chip min-h-[38px] rounded-lg text-xs font-semibold border border-white/[0.1] bg-slate-900 text-slate-400 transition-colors">CN</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400 shrink-0">Từ:</span>
+            <input type="time" id="edit-class-time-start" value="17:30" class="flex-1 min-h-[42px] bg-slate-900 border border-white/[0.1] rounded-xl px-2.5 text-slate-100 tabular-nums focus:outline-none focus:border-teal-500" />
+            <span class="text-xs text-slate-400 shrink-0">đến</span>
+            <input type="time" id="edit-class-time-end" value="19:00" class="flex-1 min-h-[42px] bg-slate-900 border border-white/[0.1] rounded-xl px-2.5 text-slate-100 tabular-nums focus:outline-none focus:border-teal-500" />
+          </div>
         </div>
       </div>
       <div class="flex items-center justify-end gap-2 pt-1">
@@ -612,7 +649,69 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
         return `Tháng ${Number(m)}/${y}`;
       }
       function formatVND(num) {
-        return (Number(num) || 0).toLocaleString('vi-VN') + ' ₫';
+        return (Number(num) || 0).toLocaleString('vi-VN') + ' VND';
+      }
+      function formatMoneyInput(raw) {
+        const digits = String(raw || '').replace(/\D/g, '');
+        if (!digits) return '';
+        return Number(digits).toLocaleString('vi-VN');
+      }
+      function parseMoneyInput(val) {
+        return Number(String(val || '').replace(/\D/g, '')) || 0;
+      }
+      function setupDayChips(containerId) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.querySelectorAll('.day-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const active = btn.dataset.selected === '1';
+            btn.dataset.selected = active ? '0' : '1';
+            btn.className = 'day-chip min-h-[38px] rounded-lg text-xs font-semibold border transition-colors ' +
+              (!active ? 'bg-teal-600/25 text-teal-300 border-teal-500/60' : 'border-white/[0.1] bg-slate-900 text-slate-400');
+          });
+        });
+      }
+      function setDayChips(containerId, daysArr) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        const set = new Set((daysArr || []).map(String));
+        el.querySelectorAll('.day-chip').forEach(btn => {
+          const active = set.has(btn.dataset.day);
+          btn.dataset.selected = active ? '1' : '0';
+          btn.className = 'day-chip min-h-[38px] rounded-lg text-xs font-semibold border transition-colors ' +
+            (active ? 'bg-teal-600/25 text-teal-300 border-teal-500/60' : 'border-white/[0.1] bg-slate-900 text-slate-400');
+        });
+      }
+      function getSelectedDaysText(containerId, startInputId, endInputId) {
+        const el = document.getElementById(containerId);
+        const days = [];
+        if (el) {
+          el.querySelectorAll('.day-chip').forEach(btn => {
+            if (btn.dataset.selected === '1') days.push(btn.dataset.day);
+          });
+        }
+        const start = (document.getElementById(startInputId)?.value || '').trim();
+        const end = (document.getElementById(endInputId)?.value || '').trim();
+        let timeStr = '';
+        if (start && end) timeStr = `${start} - ${end}`;
+        else timeStr = start || end;
+        if (!days.length && !timeStr) return '';
+        const dayStr = days.length ? 'Thứ ' + days.join(' - ').replace('Thứ CN', 'CN') : '';
+        return [dayStr, timeStr].filter(Boolean).join(', ');
+      }
+      function parseScheduleString(str) {
+        const s = String(str || '');
+        const days = [];
+        ['2', '3', '4', '5', '6', '7'].forEach(d => {
+          if (new RegExp(`\\b${d}\\b`).test(s.replace(/\d{1,2}:\d{2}/g, ''))) days.push(d);
+        });
+        if (/CN|Chủ nhật/i.test(s)) days.push('CN');
+        const times = s.match(/(\d{1,2}:\d{2})/g) || [];
+        return {
+          days,
+          start: times[0] ? times[0].padStart(5, '0') : '17:30',
+          end: times[1] ? times[1].padStart(5, '0') : '19:00'
+        };
       }
       function randInt(min, max) {
         return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -940,8 +1039,7 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
         state.students.forEach(stu => {
           const cls = state.classes.find(c => c.id === stu.classId);
           if (!cls) return;
-          const sessions = countPresentInMonth(cls.id, stu.id, ym);
-          const amount = sessions * (Number(cls.feePerSession) || 0);
+          const amount = Number(cls.feePerSession) || 0;
           if (!state.tuitionPaid[`${ym}_${stu.id}`]) unpaid += amount;
         });
         document.getElementById('kpi-unpaid-fee').textContent = formatVND(unpaid);
@@ -968,7 +1066,7 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
 
         metaEl.innerHTML = `
           ${subjectBadgeHTML(cls.subject)}
-          <span class="px-2.5 py-0.5 rounded-md bg-slate-900 border border-white/[0.08] text-slate-300 tabular-nums">${formatVND(cls.feePerSession)}/buổi</span>
+          <span class="px-2.5 py-0.5 rounded-md bg-slate-900 border border-white/[0.08] text-slate-300 tabular-nums">${formatVND(cls.feePerSession)}/tháng</span>
           ${cls.schedule ? `<span class="px-2.5 py-0.5 rounded-md bg-slate-900 border border-white/[0.08] text-slate-400">${cls.schedule}</span>` : ''}
           <button type="button" id="btn-att-edit-class" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-slate-900 border border-white/[0.1] hover:bg-slate-700 hover:text-teal-300 text-slate-300 transition-colors">
             <i data-lucide="pencil" class="w-3 h-3"></i>
@@ -1100,7 +1198,7 @@ ${lines.join('\n')}${note ? `\n--------------------\nGhi chú: ${note}` : ''}`;
             const cls = state.classes.find(c => c.id === stu.classId);
             if (!cls) return null;
             const sessions = countPresentInMonth(cls.id, stu.id, ym);
-            const amount = sessions * (Number(cls.feePerSession) || 0);
+            const amount = Number(cls.feePerSession) || 0;
             const paidKey = `${ym}_${stu.id}`;
             const isPaid = Boolean(state.tuitionPaid[paidKey]);
             return { stu, cls, sessions, amount, paidKey, isPaid, ym };
@@ -1117,8 +1215,7 @@ ${lines.join('\n')}${note ? `\n--------------------\nGhi chú: ${note}` : ''}`;
           .map(stu => {
             const cls = state.classes.find(c => c.id === stu.classId);
             if (!cls) return null;
-            const sessions = countPresentInMonth(cls.id, stu.id, ym);
-            const amount = sessions * (Number(cls.feePerSession) || 0);
+            const amount = Number(cls.feePerSession) || 0;
             const isPaid = Boolean(state.tuitionPaid[`${ym}_${stu.id}`]);
             return { cls, amount, isPaid };
           })
@@ -1168,8 +1265,8 @@ ${lines.join('\n')}${note ? `\n--------------------\nGhi chú: ${note}` : ''}`;
 
               <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-white/[0.06] text-xs">
                 <div class="flex items-center gap-3 text-slate-400">
-                  <span>Số buổi: <strong class="text-slate-100 tabular-nums">${r.sessions}</strong></span>
-                  <span>Đơn giá: <strong class="text-slate-300 tabular-nums">${formatVND(r.cls.feePerSession)}</strong></span>
+                  <span>Đã học: <strong class="text-slate-100 tabular-nums">${r.sessions} buổi</strong></span>
+                  <span>Học phí: <strong class="text-slate-300 tabular-nums">${formatVND(r.cls.feePerSession)}/tháng</strong></span>
                 </div>
                 <p class="text-sm font-bold text-slate-100 tabular-nums">${formatVND(r.amount)}</p>
               </div>
@@ -1217,7 +1314,7 @@ ${lines.join('\n')}${note ? `\n--------------------\nGhi chú: ${note}` : ''}`;
           showToast('Không có dữ liệu để xuất', 'error');
           return;
         }
-        const headers = ['Họ và tên', 'SĐT phụ huynh', 'Lớp học', 'Môn học', 'Số buổi', 'Đơn giá', 'Thành tiền', 'Trạng thái'];
+        const headers = ['Họ và tên', 'SĐT phụ huynh', 'Lớp học', 'Môn học', 'Số buổi đã học', 'Học phí/tháng (VND)', 'Trạng thái'];
         const csvLines = [headers.join(',')];
         rows.forEach(r => {
           csvLines.push([
@@ -1226,7 +1323,6 @@ ${lines.join('\n')}${note ? `\n--------------------\nGhi chú: ${note}` : ''}`;
             `"${r.cls.name.replace(/"/g, '""')}"`,
             `"${r.cls.subject === 'math' ? 'Toán' : 'Tiếng Anh'}"`,
             r.sessions,
-            r.cls.feePerSession,
             r.amount,
             `"${r.isPaid ? 'Đã đóng' : 'Chưa đóng'}"`
           ].join(','));
@@ -1637,7 +1733,7 @@ ${lines.join('\n')}${note ? `\n--------------------\nGhi chú: ${note}` : ''}`;
                     ${subjectBadgeHTML(cls.subject)}
                   </div>
                   <p class="text-xs text-slate-400 tabular-nums">
-                    ${formatVND(cls.feePerSession)}/buổi • ${students.length} học sinh${cls.schedule ? ` • ${cls.schedule}` : ''}
+                    ${formatVND(cls.feePerSession)}/tháng • ${students.length} học sinh${cls.schedule ? ` • ${cls.schedule}` : ''}
                   </p>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
@@ -1714,8 +1810,8 @@ ${lines.join('\n')}${note ? `\n--------------------\nGhi chú: ${note}` : ''}`;
       document.getElementById('btn-add-class').addEventListener('click', () => {
         const name = document.getElementById('new-class-name').value.trim();
         const subject = document.getElementById('new-class-subject').value;
-        const fee = Number(document.getElementById('new-class-fee').value) || 0;
-        const schedule = document.getElementById('new-class-schedule').value.trim();
+        const fee = parseMoneyInput(document.getElementById('new-class-fee').value);
+        const schedule = getSelectedDaysText('new-class-days', 'new-class-time-start', 'new-class-time-end');
         if (!name) return showToast('Vui lòng nhập tên lớp', 'error');
         state.classes.push({ id: uid('c'), name, subject, feePerSession: fee, schedule });
         saveState();
@@ -1723,7 +1819,7 @@ ${lines.join('\n')}${note ? `\n--------------------\nGhi chú: ${note}` : ''}`;
         renderClasses();
         document.getElementById('new-class-name').value = '';
         document.getElementById('new-class-fee').value = '';
-        document.getElementById('new-class-schedule').value = '';
+        setDayChips('new-class-days', []);
         showToast('Đã tạo lớp học mới');
       });
 
@@ -1756,8 +1852,11 @@ ${lines.join('\n')}${note ? `\n--------------------\nGhi chú: ${note}` : ''}`;
         editingClassId = classId;
         document.getElementById('edit-class-name').value = cls.name || '';
         document.getElementById('edit-class-subject').value = cls.subject || 'math';
-        document.getElementById('edit-class-fee').value = cls.feePerSession || 0;
-        document.getElementById('edit-class-schedule').value = cls.schedule || '';
+        document.getElementById('edit-class-fee').value = formatMoneyInput(cls.feePerSession || 0);
+        const parsedSch = parseScheduleString(cls.schedule || '');
+        setDayChips('edit-class-days', parsedSch.days);
+        document.getElementById('edit-class-time-start').value = parsedSch.start;
+        document.getElementById('edit-class-time-end').value = parsedSch.end;
         const m = document.getElementById('edit-class-modal');
         m.classList.remove('hidden');
         m.classList.add('flex');
@@ -1777,8 +1876,8 @@ ${lines.join('\n')}${note ? `\n--------------------\nGhi chú: ${note}` : ''}`;
         if (!name) return showToast('Vui lòng nhập tên lớp', 'error');
         cls.name = name;
         cls.subject = document.getElementById('edit-class-subject').value;
-        cls.feePerSession = Number(document.getElementById('edit-class-fee').value) || 0;
-        cls.schedule = document.getElementById('edit-class-schedule').value.trim();
+        cls.feePerSession = parseMoneyInput(document.getElementById('edit-class-fee').value);
+        cls.schedule = getSelectedDaysText('edit-class-days', 'edit-class-time-start', 'edit-class-time-end');
         saveState();
         syncClassSelects();
         renderAttendance();
@@ -1862,6 +1961,13 @@ ${lines.join('\n')}${note ? `\n--------------------\nGhi chú: ${note}` : ''}`;
       });
 
       // Boot
+      document.querySelectorAll('.money-input').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          e.target.value = formatMoneyInput(e.target.value);
+        });
+      });
+      setupDayChips('new-class-days');
+      setupDayChips('edit-class-days');
       syncClassSelects();
       updateTopKPIs();
       switchSubtab('scores');
