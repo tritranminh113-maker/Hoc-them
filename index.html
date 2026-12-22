@@ -192,6 +192,18 @@
           </button>
         </div>
       </div>
+
+      <!-- Lịch sử điểm danh các ngày trước -->
+      <div class="card-surface rounded-xl overflow-hidden">
+        <div class="p-4 border-b border-white/[0.08] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="history" class="w-4 h-4 text-teal-400" stroke-width="1.75"></i>
+            <h2 class="text-sm font-semibold text-slate-100">Lịch sử điểm danh lớp này</h2>
+          </div>
+          <span id="att-history-count" class="text-xs text-slate-400 tabular-nums">0 buổi</span>
+        </div>
+        <div id="att-history-list" class="divide-y divide-white/[0.06] max-h-80 overflow-y-auto"></div>
+      </div>
     </section>
 
     <!-- TAB 2: HỌC PHÍ -->
@@ -959,6 +971,78 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
         `;
 
         document.getElementById('att-note').value = state.notes[`${date}_${clsId}`] || '';
+        renderAttendanceHistory(clsId, date);
+      }
+
+      function renderAttendanceHistory(clsId, activeDate) {
+        const listEl = document.getElementById('att-history-list');
+        const countEl = document.getElementById('att-history-count');
+        if (!listEl || !countEl) return;
+
+        const students = (state.students || []).filter(s => s.classId === clsId);
+        const stuIds = new Set(students.map(s => s.id));
+        const attendance = state.attendance || {};
+        const notes = state.notes || {};
+
+        // Tìm tất cả các ngày có dữ liệu điểm danh hoặc ghi chú của lớp đang chọn
+        const dateSet = new Set();
+        Object.keys(attendance).forEach(d => {
+          const dayMap = attendance[d] || {};
+          if (Object.keys(dayMap).some(sid => stuIds.has(sid))) dateSet.add(d);
+        });
+        Object.keys(notes).forEach(k => {
+          if (k.endsWith(`_${clsId}`) && notes[k] && notes[k].trim()) {
+            dateSet.add(k.slice(0, 10));
+          }
+        });
+
+        const dates = Array.from(dateSet).sort((a, b) => b.localeCompare(a));
+        countEl.textContent = `${dates.length} buổi`;
+
+        if (!dates.length) {
+          listEl.innerHTML = '<p class="p-5 text-center text-xs text-slate-400">Chưa có lịch sử điểm danh nào cho lớp này.</p>';
+          return;
+        }
+
+        listEl.innerHTML = dates.map(d => {
+          const dayMap = attendance[d] || {};
+          let p = 0, a = 0, e = 0;
+          students.forEach(s => {
+            const st = dayMap[s.id];
+            if (st === 'present') p++;
+            else if (st === 'absent') a++;
+            else if (st === 'excused') e++;
+          });
+          const note = (notes[`${d}_${clsId}`] || '').trim();
+          const isCurrent = d === activeDate;
+          const [yy, mm, dd] = d.split('-');
+          const dLabel = (yy && mm && dd) ? `${dd}/${mm}/${yy}` : d;
+
+          return `
+            <button type="button" data-date="${d}" class="att-history-item w-full text-left p-3.5 hover:bg-slate-800/70 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${isCurrent ? 'bg-teal-500/10' : ''}">
+              <div class="min-w-0 space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-semibold text-slate-100 tabular-nums">${dLabel}</span>
+                  ${isCurrent ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-teal-500/20 text-teal-300">Đang xem</span>' : ''}
+                </div>
+                ${note ? `<p class="text-xs text-slate-400 truncate">${note}</p>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5 text-[11px] tabular-nums shrink-0">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">CM: ${p}</span>
+                <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">V: ${a}</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">P: ${e}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.att-history-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('att-date').value = btn.dataset.date;
+            renderAttendance();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
       }
 
       // ==================== TAB 2: HỌC PHÍ ====================
