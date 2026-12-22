@@ -675,11 +675,18 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
       }
 
       function getCloudCfg() {
+        const DEFAULT_URL = 'https://nrirfmrsccfsshzcucsj.supabase.co';
+        const DEFAULT_KEY = 'sb_publishable_IL8T7r_bW8Wa-7Z6kl4xwg_TP6BH9i3';
         try {
-          return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY)) || { url: '', key: '' };
-        } catch {
-          return { url: '', key: '' };
-        }
+          const saved = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY));
+          if (saved && saved.url && saved.key) {
+            return {
+              url: normalizeSupabaseUrl(saved.url),
+              key: saved.key.replace('7Z6kI4xwg', '7Z6kl4xwg')
+            };
+          }
+        } catch {}
+        return { url: DEFAULT_URL, key: DEFAULT_KEY };
       }
 
       // Tự động chuẩn hóa URL Supabase (bỏ dấu / và đuôi /rest/v1/ nếu người dùng dán dư)
@@ -1697,6 +1704,9 @@ Chỉ trả về mảng JSON theo đúng định dạng: [{"q": "Nội dung câu
 
         const cloudModal = document.getElementById('cloud-modal');
         document.getElementById('btn-cloud-modal').addEventListener('click', () => {
+          const cfg = getCloudCfg();
+          document.getElementById('sb-url').value = cfg.url;
+          document.getElementById('sb-key').value = cfg.key;
           cloudModal.classList.remove('hidden');
           cloudModal.classList.add('flex');
         });
@@ -1714,6 +1724,11 @@ Chỉ trả về mảng JSON theo đúng định dạng: [{"q": "Nội dung câu
         document.getElementById('btn-pull-cloud').addEventListener('click', pullFromCloud);
 
         refreshAll();
+        // Tự động đồng bộ Cloud ngay khi mở trang
+        const initCfg = getCloudCfg();
+        if (initCfg.url && initCfg.key) {
+          pullFromCloud();
+        }
       });
     })();
   </script>
