@@ -178,7 +178,12 @@
       <div class="card-surface rounded-xl overflow-hidden">
         <div class="p-4 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-semibold text-slate-100">Danh sách điểm danh</h2>
-          <div id="att-summary-badges" class="flex items-center gap-2 text-xs tabular-nums"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-mark-all-present" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 transition-colors">
+              <i data-lucide="check-check" class="w-3.5 h-3.5" stroke-width="1.75"></i> Tất cả có mặt
+            </button>
+            <div id="att-summary-badges" class="flex items-center gap-2 text-xs tabular-nums"></div>
+          </div>
         </div>
         <div id="att-student-list" class="divide-y divide-white/[0.06]"></div>
       </div>
@@ -930,7 +935,7 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
           listEl.innerHTML = '<p class="p-6 text-center text-sm text-slate-400">Lớp này chưa có học sinh. Hãy thêm ở tab Lớp học.</p>';
         } else {
           listEl.innerHTML = students.map(s => {
-            const st = dayAtt[s.id] || 'present';
+            const st = dayAtt[s.id] || '';
             if (st === 'present') present++;
             else if (st === 'absent') absent++;
             else if (st === 'excused') excused++;
@@ -957,7 +962,14 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
           listEl.querySelectorAll('.att-btn').forEach(btn => {
             btn.addEventListener('click', () => {
               if (!state.attendance[date]) state.attendance[date] = {};
-              state.attendance[date][btn.dataset.stu] = btn.dataset.status;
+              const stuId = btn.dataset.stu;
+              const nextStatus = btn.dataset.status;
+              // Nhấn lại nút đang chọn để bỏ chọn (về trạng thái chưa điểm danh)
+              if (state.attendance[date][stuId] === nextStatus) {
+                delete state.attendance[date][stuId];
+              } else {
+                state.attendance[date][stuId] = nextStatus;
+              }
               saveState();
               renderAttendance();
             });
@@ -985,14 +997,17 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
         const notes = state.notes || {};
 
         // Tìm tất cả các ngày có dữ liệu điểm danh hoặc ghi chú của lớp đang chọn
+        const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
         const dateSet = new Set();
         Object.keys(attendance).forEach(d => {
+          if (!dateRegex.test(d)) return;
           const dayMap = attendance[d] || {};
           if (Object.keys(dayMap).some(sid => stuIds.has(sid))) dateSet.add(d);
         });
         Object.keys(notes).forEach(k => {
           if (k.endsWith(`_${clsId}`) && notes[k] && notes[k].trim()) {
-            dateSet.add(k.slice(0, 10));
+            const dPart = k.slice(0, 10);
+            if (dateRegex.test(dPart)) dateSet.add(dPart);
           }
         });
 
@@ -1444,6 +1459,17 @@ Chỉ trả về mảng JSON theo đúng định dạng: [{"q": "Nội dung câu
 
         document.getElementById('att-class-select').addEventListener('change', renderAttendance);
         document.getElementById('att-date').addEventListener('change', renderAttendance);
+        document.getElementById('btn-mark-all-present').addEventListener('click', () => {
+          const clsId = document.getElementById('att-class-select').value;
+          const date = document.getElementById('att-date').value || TODAY;
+          const students = (state.students || []).filter(s => s.classId === clsId);
+          if (!students.length) return;
+          if (!state.attendance[date]) state.attendance[date] = {};
+          students.forEach(s => { state.attendance[date][s.id] = 'present'; });
+          saveState();
+          renderAttendance();
+          showToast('Đã đánh dấu cả lớp có mặt');
+        });
         document.getElementById('btn-quick-edit-class').addEventListener('click', () => {
           openEditClass(document.getElementById('att-class-select').value);
         });
