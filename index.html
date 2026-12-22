@@ -105,33 +105,33 @@
   <main class="max-w-6xl mx-auto px-4 pt-5 space-y-5">
 
     <!-- KPI Cards -->
-    <section id="kpi-section" class="grid grid-cols-1 sm:grid-cols-3 gap-3 no-print">
-      <div class="card-surface rounded-xl p-4 flex items-center justify-between">
-        <div>
-          <p class="text-xs font-medium text-slate-400">Tổng học sinh</p>
-          <p id="kpi-total-students" class="text-2xl font-bold text-slate-100 tabular-nums mt-1">0</p>
+    <section id="kpi-section" class="grid grid-cols-3 gap-2 sm:gap-3 no-print">
+      <div class="card-surface rounded-xl p-3 sm:p-4 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-[10px] sm:text-xs font-medium text-slate-400 truncate">Tổng HS</p>
+          <p id="kpi-total-students" class="text-lg sm:text-2xl font-bold text-slate-100 tabular-nums mt-0.5 sm:mt-1">0</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-slate-800 border border-white/[0.08] flex items-center justify-center">
+        <div class="hidden sm:flex w-10 h-10 rounded-xl bg-slate-800 border border-white/[0.08] items-center justify-center shrink-0">
           <i data-lucide="users" class="w-5 h-5 text-slate-300" stroke-width="1.75"></i>
         </div>
       </div>
 
-      <div class="card-surface rounded-xl p-4 flex items-center justify-between">
-        <div>
-          <p class="text-xs font-medium text-slate-400">Đã điểm danh hôm nay</p>
-          <p id="kpi-attended-today" class="text-2xl font-bold text-emerald-400 tabular-nums mt-1">0/0</p>
+      <div class="card-surface rounded-xl p-3 sm:p-4 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-[10px] sm:text-xs font-medium text-slate-400 truncate">Điểm danh</p>
+          <p id="kpi-attended-today" class="text-lg sm:text-2xl font-bold text-emerald-400 tabular-nums mt-0.5 sm:mt-1">0/0</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+        <div class="hidden sm:flex w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 items-center justify-center shrink-0">
           <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400" stroke-width="1.75"></i>
         </div>
       </div>
 
-      <div class="card-surface rounded-xl p-4 flex items-center justify-between">
-        <div>
-          <p class="text-xs font-medium text-slate-400">Học phí chưa thu</p>
-          <p id="kpi-unpaid-fee" class="text-2xl font-bold text-amber-400 tabular-nums mt-1">0 VND</p>
+      <div class="card-surface rounded-xl p-3 sm:p-4 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-[10px] sm:text-xs font-medium text-slate-400 truncate">Chưa thu</p>
+          <p id="kpi-unpaid-fee" class="text-sm sm:text-2xl font-bold text-amber-400 tabular-nums mt-0.5 sm:mt-1 truncate">0 VND</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center">
+        <div class="hidden sm:flex w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 items-center justify-center shrink-0">
           <i data-lucide="wallet" class="w-5 h-5 text-amber-400" stroke-width="1.75"></i>
         </div>
       </div>
@@ -321,39 +321,44 @@
               <label for="ws-count" class="block text-xs font-medium text-slate-400 mb-1.5">Số câu</label>
               <input type="number" id="ws-count" min="3" max="20" value="5" class="w-full min-h-[44px] input-dark rounded-xl px-3.5 text-sm font-medium tabular-nums" />
             </div>
-            <div>
+            <div id="ws-api-key-wrap">
               <label for="ws-api-key" class="block text-xs font-medium text-slate-400 mb-1.5">Gemini API Key (tùy chọn)</label>
               <input type="password" id="ws-api-key" placeholder="AIza..." class="w-full min-h-[44px] input-dark rounded-xl px-3.5 text-sm" />
+            </div>
+            <div id="ws-api-key-saved" class="hidden flex flex-col justify-end">
+              <button type="button" id="btn-change-api-key" class="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-medium transition-colors">
+                <i data-lucide="key-round" class="w-3.5 h-3.5" stroke-width="1.75"></i> Đã lưu Key (Đổi)
+              </button>
             </div>
           </div>
 
           <div>
             <label for="ws-custom-prompt" class="block text-xs font-medium text-slate-400 mb-1.5">Hoặc nhập yêu cầu riêng cho AI</label>
-            <input type="text" id="ws-custom-prompt" placeholder="Ví dụ: Tiếng Anh lớp 2 chủ đề màu sắc & số đếm 1-10..." class="w-full min-h-[44px] input-dark rounded-xl px-3.5 text-sm" />
+            <input type="text" id="ws-custom-prompt" placeholder="Ví dụ: Tiếng Anh lớp 2 chủ đề màu sắc &amp; số đếm 1-10..." class="w-full min-h-[44px] input-dark rounded-xl px-3.5 text-sm" />
           </div>
 
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button id="btn-generate-ai" type="button" class="min-h-[44px] flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold transition-colors">
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button id="btn-generate-ai" type="button" class="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold transition-colors">
               <i data-lucide="sparkles" class="w-4 h-4" stroke-width="1.75"></i> Tạo bài tập bằng AI
             </button>
-            <button id="btn-generate-offline" type="button" class="min-h-[44px] flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/[0.1] text-slate-200 text-sm font-medium transition-colors">
+            <button id="btn-generate-offline" type="button" class="min-h-[44px] inline-flex items-center gap-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/[0.1] text-slate-200 text-sm font-medium transition-colors">
               <i data-lucide="shuffle" class="w-4 h-4" stroke-width="1.75"></i> Tạo nhanh (Offline)
             </button>
           </div>
         </div>
 
         <div id="print-area" class="card-surface rounded-xl p-4 sm:p-5 space-y-4">
-          <div id="ws-actions-bar" class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/[0.08] no-print hidden">
-            <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-300 cursor-pointer select-none">
-              <input type="checkbox" id="ws-toggle-answers" class="w-4 h-4 rounded accent-teal-500" checked />
+          <div id="ws-actions-bar" class="hidden flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08] no-print">
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-300 cursor-pointer">
+              <input type="checkbox" id="ws-toggle-answers" checked class="w-4 h-4 rounded accent-teal-500" />
               Hiện đáp án &amp; giải thích
             </label>
             <div class="flex items-center gap-2">
-              <button id="btn-copy-ws" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-white/[0.1] text-slate-200 transition-colors">
-                <i data-lucide="copy" class="w-3.5 h-3.5" stroke-width="1.75"></i> Sao chép
+              <button id="btn-copy-ws" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-white/[0.1] text-slate-200">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép
               </button>
-              <button id="btn-print-ws" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-white/[0.1] text-slate-200 transition-colors">
-                <i data-lucide="printer" class="w-3.5 h-3.5" stroke-width="1.75"></i> In phiếu
+              <button id="btn-print-ws" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-white/[0.1] text-slate-200">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> In phiếu
               </button>
             </div>
           </div>
@@ -895,12 +900,23 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
           const sel = document.getElementById(id);
           if (!sel) return;
           const prev = sel.value;
-          sel.innerHTML = state.classes.map(c => {
+          const allOpt = id === 'fee-class-select' ? '<option value="__ALL__">Tất cả các lớp (Tổng hợp tháng)</option>' : '';
+          sel.innerHTML = allOpt + state.classes.map(c => {
             const sub = c.subject === 'math' ? 'Toán' : 'Tiếng Anh';
             return `<option value="${c.id}">${sub} — ${c.name}</option>`;
           }).join('');
-          if (state.classes.some(c => c.id === prev)) sel.value = prev;
+          if (id === 'fee-class-select' && prev === '__ALL__') sel.value = '__ALL__';
+          else if (state.classes.some(c => c.id === prev)) sel.value = prev;
         });
+      }
+
+      function countPresentInMonth(stuId, monthStr) {
+        let cnt = 0;
+        const attendance = state.attendance || {};
+        Object.keys(attendance).forEach(d => {
+          if (d.startsWith(monthStr) && attendance[d]?.[stuId] === 'present') cnt++;
+        });
+        return cnt;
       }
 
       // ==================== TAB 1: ĐIỂM DANH ====================
@@ -934,12 +950,14 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
         if (!students.length) {
           listEl.innerHTML = '<p class="p-6 text-center text-sm text-slate-400">Lớp này chưa có học sinh. Hãy thêm ở tab Lớp học.</p>';
         } else {
+          const attMonth = date.slice(0, 7);
           listEl.innerHTML = students.map(s => {
             const st = dayAtt[s.id] || '';
             if (st === 'present') present++;
             else if (st === 'absent') absent++;
             else if (st === 'excused') excused++;
 
+            const monthPresent = countPresentInMonth(s.id, attMonth);
             const btnCls = (val, activeCls) => st === val
               ? activeCls
               : 'bg-slate-900 border-white/[0.08] text-slate-400 hover:text-slate-200';
@@ -947,7 +965,10 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
             return `
               <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <p class="text-sm font-semibold text-slate-100">${s.name}</p>
+                  <div class="flex items-center gap-2">
+                    <p class="text-sm font-semibold text-slate-100">${s.name}</p>
+                    <span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-medium text-teal-300 tabular-nums">${monthPresent} buổi</span>
+                  </div>
                   <p class="text-xs text-slate-400 tabular-nums">${s.phone || 'Chưa có SĐT'}</p>
                 </div>
                 <div class="grid grid-cols-3 gap-2">
@@ -1064,9 +1085,67 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
       function renderTuition() {
         const clsId = document.getElementById('fee-class-select').value;
         const month = document.getElementById('fee-month').value || THIS_MONTH;
-        const cls = state.classes.find(c => c.id === clsId);
         const listEl = document.getElementById('fee-list');
 
+        if (clsId === '__ALL__') {
+          let expected = 0, paid = 0;
+          const rows = [];
+          (state.classes || []).forEach(cls => {
+            const fee = Number(cls.feePerMonth) || 0;
+            const students = (state.students || []).filter(s => s.classId === cls.id);
+            if (cls.billingType === 'per_class') {
+              expected += fee;
+              const key = `${month}_CLASS_${cls.id}`;
+              const isPaid = !!state.payments[key];
+              if (isPaid) paid += fee;
+              rows.push(`
+                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-semibold text-slate-100">${cls.name} <span class="text-[11px] font-normal text-emerald-300">(Trọn gói lớp)</span></p>
+                    <p class="text-xs text-slate-400 tabular-nums">${students.length} HS • ${formatVND(fee)} / tháng</p>
+                  </div>
+                  <button type="button" data-key="${key}" class="toggle-any-paid min-h-[40px] px-4 rounded-xl text-xs font-semibold border transition-colors ${isPaid ? 'bg-emerald-600/20 border-emerald-500/50 text-emerald-300' : 'bg-amber-600/20 border-amber-500/50 text-amber-300'}">${isPaid ? 'Đã đóng cả lớp' : 'Chưa đóng'}</button>
+                </div>
+              `);
+            } else {
+              students.forEach(s => {
+                expected += fee;
+                const key = `${month}_STU_${s.id}`;
+                const isPaid = !!state.payments[key];
+                if (isPaid) paid += fee;
+                rows.push(`
+                  <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-semibold text-slate-100">${s.name} <span class="text-[11px] font-normal text-slate-400">(${cls.name})</span></p>
+                      <p class="text-xs text-slate-400 tabular-nums">${formatVND(fee)} / tháng</p>
+                    </div>
+                    <button type="button" data-key="${key}" class="toggle-any-paid min-h-[40px] px-4 rounded-xl text-xs font-semibold border transition-colors ${isPaid ? 'bg-emerald-600/20 border-emerald-500/50 text-emerald-300' : 'bg-amber-600/20 border-amber-500/50 text-amber-300'}">${isPaid ? 'Đã đóng' : 'Chưa đóng'}</button>
+                  </div>
+                `);
+              });
+            }
+          });
+          document.getElementById('fee-list-title').textContent = `Tổng hợp học phí tất cả các lớp (${month})`;
+          listEl.innerHTML = rows.length ? rows.join('') : '<p class="p-6 text-center text-sm text-slate-400">Chưa có dữ liệu học phí.</p>';
+          listEl.querySelectorAll('.toggle-any-paid').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const k = btn.dataset.key;
+              state.payments[k] = !state.payments[k];
+              saveState();
+              renderTuition();
+            });
+          });
+          const unpaid = Math.max(0, expected - paid);
+          const pct = expected > 0 ? Math.round((paid / expected) * 100) : 0;
+          document.getElementById('fee-expected').textContent = formatVND(expected);
+          document.getElementById('fee-paid').textContent = formatVND(paid);
+          document.getElementById('fee-unpaid').textContent = formatVND(unpaid);
+          document.getElementById('fee-progress-text').textContent = pct + '%';
+          document.getElementById('fee-progress-bar').style.width = pct + '%';
+          return;
+        }
+
+        const cls = state.classes.find(c => c.id === clsId);
         if (!cls) {
           listEl.innerHTML = '<p class="p-6 text-center text-sm text-slate-400">Chưa có lớp học nào.</p>';
           return;
@@ -1428,24 +1507,39 @@ Chỉ trả về mảng JSON theo đúng định dạng: [{"q": "Nội dung câu
       document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('att-date').value = TODAY;
         document.getElementById('fee-month').value = THIS_MONTH;
-        document.getElementById('ws-api-key').value = localStorage.getItem(AI_KEY_STORAGE) || '';
 
-        const cfg = getCloudCfg();
-        document.getElementById('sb-url').value = cfg.url || '';
-        document.getElementById('sb-key').value = cfg.key || '';
-        if (cfg.url && cfg.key) pullFromCloud();
-
-        bindMoneyInput('new-class-fee');
-        bindMoneyInput('edit-class-fee');
-        bindDayChips('new-class-days');
-        bindDayChips('edit-class-days');
-        setSelectedDays('new-class-days', ['2', '4']);
-        syncTopics();
-
+        // Gắn sự kiện chuyển tab cho cả Desktop (.nav-tab) và Mobile (.nav-tab-mob)
         document.querySelectorAll('.nav-tab, .nav-tab-mob').forEach(btn => {
-          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+          btn.addEventListener('click', () => {
+            if (btn.dataset.tab) switchTab(btn.dataset.tab);
+          });
         });
 
+        // Gắn sự kiện chọn thứ trong tuần và định dạng tiền VND tự thêm dấu chấm
+        bindDayChips('new-class-days');
+        bindDayChips('edit-class-days');
+        bindMoneyInput('new-class-fee');
+        bindMoneyInput('edit-class-fee');
+
+        const savedAiKey = localStorage.getItem(AI_KEY_STORAGE) || '';
+        document.getElementById('ws-api-key').value = savedAiKey;
+        if (savedAiKey) {
+          document.getElementById('ws-api-key-wrap').classList.add('hidden');
+          document.getElementById('ws-api-key-saved').classList.remove('hidden');
+        }
+        document.getElementById('btn-change-api-key').addEventListener('click', () => {
+          document.getElementById('ws-api-key-saved').classList.add('hidden');
+          document.getElementById('ws-api-key-wrap').classList.remove('hidden');
+          document.getElementById('ws-api-key').focus();
+        });
+
+        const savedWsSub = localStorage.getItem('edutrack_ws_subject');
+        const savedWsGrade = localStorage.getItem('edutrack_ws_grade');
+        if (savedWsSub) document.getElementById('ws-subject').value = savedWsSub;
+        if (savedWsGrade) document.getElementById('ws-grade').value = savedWsGrade;
+        syncTopics();
+        document.getElementById('ws-subject').addEventListener('change', (e) => localStorage.setItem('edutrack_ws_subject', e.target.value));
+        document.getElementById('ws-grade').addEventListener('change', (e) => localStorage.setItem('edutrack_ws_grade', e.target.value));
         document.querySelectorAll('.subtab-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const sub = btn.dataset.subtab;
