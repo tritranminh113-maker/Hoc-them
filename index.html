@@ -676,13 +676,14 @@ grant all on table public.edutrack_state to anon, authenticated;</pre>
 
       function getCloudCfg() {
         const DEFAULT_URL = 'https://nrirfmrsccfsshzcucsj.supabase.co';
-        const DEFAULT_KEY = 'sb_publishable_IL8T7r_bW8Wa-7Z6kl4xwg_TP6BH9i3';
+        const DEFAULT_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5yaXJmbXJzY2Nmc3NoemN1Y3NqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NjkxNjksImV4cCI6MjExMjI0NTE2OX0.xiy8fdCmjmIlba1lX3_8MSpjSFrPf2kcXoFFoBluwXE';
         try {
           const saved = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY));
           if (saved && saved.url && saved.key) {
+            const key = String(saved.key).trim();
             return {
               url: normalizeSupabaseUrl(saved.url),
-              key: saved.key.replace('7Z6kI4xwg', '7Z6kl4xwg')
+              key: key.startsWith('sb_publishable_') ? DEFAULT_KEY : key
             };
           }
         } catch {}
